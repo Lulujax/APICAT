@@ -5,6 +5,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
+from app.cliente_gatos import FalloCatApi
+
 consola = logging.getLogger("apicat")
 
 TRADUCCIONES = {
@@ -36,6 +38,12 @@ def explicar_fallo(fallo: dict) -> str:
     return "El formato no es válido"
 
 
+def responder_fallo_cat_api(peticion: Request, error: FalloCatApi) -> JSONResponse:
+    consola.warning("Respondiendo %s por un fallo de The Cat API", error.codigo)
+    contenido = {"mensaje": error.mensaje, "consulta": error.consulta.model_dump()}
+    return JSONResponse(contenido, status_code=error.codigo)
+
+
 def responder_fallo_inesperado(peticion: Request, error: Exception) -> JSONResponse:
     consola.error("Fallo inesperado: %s", type(error).__name__)
     return JSONResponse({"mensaje": "Algo falló de nuestro lado. Intenta de nuevo"}, status_code=500)
@@ -44,4 +52,5 @@ def responder_fallo_inesperado(peticion: Request, error: Exception) -> JSONRespo
 def registrar_errores(app: FastAPI) -> None:
     app.add_exception_handler(HTTPException, responder_error_http)
     app.add_exception_handler(RequestValidationError, responder_datos_invalidos)
+    app.add_exception_handler(FalloCatApi, responder_fallo_cat_api)
     app.add_exception_handler(Exception, responder_fallo_inesperado)

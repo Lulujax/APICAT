@@ -81,3 +81,22 @@ class UsuarioCreado(BaseModel):
     nombre: str
     apellido: str
     correo: str
+
+
+class Raza(BaseModel):
+    id: str
+    nombre: str
+    origen: str
+    temperamento: str
+    foto: str | None
+
+
+class Consulta(BaseModel):
+    ruta: str
+    codigo: int | None
+    milisegundos: int
+
+
+class ResultadoGatos(BaseModel):
+    razas: list[Raza]
+    consulta: Consulta
