@@ -1,10 +1,10 @@
 import logging
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 
 from app.almacen_usuarios import AlmacenUsuarios, CorreoRepetidoError, obtener_almacen
-from app.esquemas import RegistroUsuario, UsuarioCreado
-from app.seguridad import generar_hash
+from app.esquemas import InicioSesion, RegistroUsuario, UsuarioCreado
+from app.seguridad import COOKIE_SESION, comprobar_contrasena, generar_hash, sesiones
 
 consola = logging.getLogger("apicat")
 rutas = APIRouter(prefix="/api")
@@ -22,3 +22,24 @@ def registrar_usuario(datos: RegistroUsuario, almacen: AlmacenUsuarios = Depends
     return UsuarioCreado(
         id=usuario.id, nombre=usuario.nombre, apellido=usuario.apellido, correo=usuario.correo
     )
+
+
+@rutas.post("/sesion")
+def iniciar_sesion(
+    datos: InicioSesion, respuesta: Response, almacen: AlmacenUsuarios = Depends(obtener_almacen)
+):
+    consola.info("Iniciando sesión")
+    usuario = almacen.buscar_por_correo(datos.correo)
+    if usuario is None or not comprobar_contrasena(datos.contrasena, usuario.contrasena_hash):
+        raise HTTPException(401, "Correo o contraseña incorrectos")
+    codigo = sesiones.crear(usuario.id)
+    respuesta.set_cookie(COOKIE_SESION, codigo, httponly=True, samesite="lax")
+    consola.info("Sesión iniciada por el usuario con id %s", usuario.id)
+    return {"mensaje": "Sesión iniciada"}
+
+
+@rutas.delete("/sesion", status_code=204)
+def cerrar_sesion(peticion: Request, respuesta: Response) -> None:
+    sesiones.eliminar(peticion.cookies.get(COOKIE_SESION, ""))
+    respuesta.delete_cookie(COOKIE_SESION, httponly=True, samesite="lax")
+    consola.info("Sesión cerrada")
