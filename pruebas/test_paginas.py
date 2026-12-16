@@ -64,3 +64,20 @@ def test_al_cerrar_sesion_los_gatos_vuelven_a_pedir_login(cliente, datos_registr
     iniciar_sesion(cliente, datos_registro)
     cliente.delete("/api/sesion")
     assert cliente.get("/gatos", follow_redirects=False).status_code == 303
+
+
+def test_la_pantalla_de_gatos_trae_el_buscador(cliente, datos_registro):
+    iniciar_sesion(cliente, datos_registro)
+    pagina = cliente.get("/gatos").text
+    for pieza in ('id="buscador"', 'maxlength="50"', 'id="plantilla-raza"', "/estaticos/gatos.js"):
+        assert pieza in pagina
+    assert cliente.get("/estaticos/gatos.js").status_code == 200
+
+
+def test_la_pantalla_de_gatos_trae_el_interruptor_de_terminal(cliente, datos_registro):
+    iniciar_sesion(cliente, datos_registro)
+    pagina = cliente.get("/gatos").text
+    for pieza in ('id="interruptor-terminal"', 'id="terminal"', 'id="plantilla-consulta"'):
+        assert pieza in pagina
+    assert pagina.index("/estaticos/terminal.js") < pagina.index("/estaticos/gatos.js")
+    assert cliente.get("/estaticos/terminal.js").status_code == 200

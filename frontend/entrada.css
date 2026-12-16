@@ -11,6 +11,7 @@
 @theme {
   --font-sans: "Archivo", sans-serif;
   --color-lima: #d6f31f;
+  --color-humo: #efefed;
   --color-fallo: #b4141e;
 }
 
@@ -85,6 +86,77 @@
     margin-top: 0.375rem;
     color: var(--color-fallo);
     font-weight: 600;
+  }
+
+  .interruptor {
+    appearance: none;
+    width: 3rem;
+    height: 1.75rem;
+    border: 2px solid #000;
+    border-radius: 99px;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .interruptor::before {
+    content: "";
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.125rem;
+    border-radius: 99px;
+    background: #000;
+    transition: transform 150ms;
+  }
+
+  .interruptor:checked {
+    background: var(--color-lima);
+  }
+
+  .interruptor:checked::before {
+    transform: translateX(1.25rem);
+  }
+
+  .codigo {
+    color: var(--color-lima);
+    font-weight: 700;
+  }
+
+  .codigo-malo {
+    color: #ff8a8a;
+  }
+
+  .fila {
+    display: flex;
+    gap: 0.75rem;
+    width: max-content;
+    animation: correr 60s linear infinite;
+  }
+
+  .fila-inversa {
+    animation-direction: reverse;
+  }
+
+  .fila img {
+    width: 8rem;
+    height: 8rem;
+    object-fit: cover;
+  }
+
+  .muro:hover .fila {
+    animation-play-state: paused;
+  }
+
+  @keyframes correr {
+    to {
+      transform: translateX(calc(-50% - 0.375rem));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fila {
+      animation: none;
+    }
   }
 
   :focus-visible {

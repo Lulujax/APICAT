@@ -6,14 +6,56 @@
     <title>Gatos | APICAT</title>
     <link rel="stylesheet" href="/estaticos/estilos.css">
     <script src="/estaticos/sesion.js" defer></script>
+    <script src="/estaticos/terminal.js" defer></script>
+    <script src="/estaticos/gatos.js" defer></script>
   </head>
-  <body class="bg-white font-sans text-black">
+  <body class="flex min-h-dvh flex-col bg-white font-sans text-black">
     <header class="flex flex-wrap items-center justify-end gap-5 px-5 py-5 md:px-10">
       <p id="aviso-sesion" class="error" role="alert" hidden></p>
+      <label class="flex min-h-11 cursor-pointer items-center gap-3 font-semibold">
+        Terminal
+        <input id="interruptor-terminal" type="checkbox" role="switch" class="interruptor">
+      </label>
       <button id="cerrar-sesion" type="button" class="boton boton-borde">Cerrar sesión</button>
     </header>
-    <main class="px-5 text-center">
-      <h1 class="titulo text-[6.5rem] whitespace-nowrap md:text-[11rem]">API<span class="etiqueta">CAT</span></h1>
+    <main class="grow pb-20">
+      <section class="px-5 text-center">
+        <h1 class="titulo text-[6.5rem] whitespace-nowrap md:text-[11rem]">API<span class="etiqueta">CAT</span></h1>
+        <p class="mx-auto mt-6 max-w-[46ch] text-lg">Escribe una raza en inglés y mira de dónde viene y qué carácter tiene.</p>
+        <div class="mx-auto mt-7 max-w-xl text-left">
+          <label for="buscador" class="font-semibold">Buscar raza</label>
+          <input id="buscador" type="search" maxlength="50" autocomplete="off" placeholder="Por ejemplo, siamese" class="campo min-h-14 text-lg">
+        </div>
+        <p id="cargando" class="mt-8 text-lg font-semibold" role="status">Buscando gatos…</p>
+        <p id="sin-resultados" class="titulo mt-12 text-4xl wrap-anywhere" role="status" hidden></p>
+        <p id="aviso" class="error mt-8 text-lg" role="alert" hidden></p>
+      </section>
+      <div id="muro" class="muro mt-12 space-y-3 overflow-hidden" aria-hidden="true" hidden>
+        <div class="fila"></div>
+        <div class="fila fila-inversa"></div>
+        <div class="fila"></div>
+      </div>
+      <ul id="razas" class="mt-14 grid gap-x-6 gap-y-12 px-5 sm:grid-cols-2 md:px-10 lg:grid-cols-3"></ul>
     </main>
+    <section id="terminal" aria-labelledby="titulo-terminal" class="sticky bottom-0 bg-black px-5 py-5 text-white md:px-10" hidden>
+      <h2 id="titulo-terminal" class="font-bold">Consultas a The Cat API</h2>
+      <ol id="consultas" class="mt-3 space-y-1.5 font-mono text-sm"></ol>
+    </section>
+    <template id="plantilla-consulta">
+      <li class="flex gap-4 md:gap-6">
+        <span class="codigo"></span>
+        <span class="ruta"></span>
+        <span class="tiempo ml-auto whitespace-nowrap"></span>
+      </li>
+    </template>
+    <template id="plantilla-raza">
+      <li>
+        <img loading="lazy" class="aspect-[4/5] w-full bg-humo object-cover">
+        <p class="sin-foto grid aspect-[4/5] w-full place-items-center bg-humo">Sin foto</p>
+        <h2 class="titulo mt-4 text-3xl"></h2>
+        <p class="origen mt-1 font-semibold"></p>
+        <p class="temperamento mt-1 text-neutral-700"></p>
+      </li>
+    </template>
   </body>
 </html>
