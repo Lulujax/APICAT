@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crear cuenta | APICAT</title>
+    <link rel="stylesheet" href="/estaticos/estilos.css">
+    <script src="/estaticos/formulario.js" defer></script>
+  </head>
+  <body class="bg-white font-sans text-black">
+    <main class="grid min-h-dvh grid-rows-[auto_1fr] lg:grid-cols-2 lg:grid-rows-1">
+      <div class="grid place-items-center bg-lima px-5 py-12">
+        <p class="titulo text-[6.5rem] whitespace-nowrap md:text-[9rem] lg:text-[clamp(7rem,12vw,12rem)]">API<span class="etiqueta etiqueta-negra">CAT</span></p>
+      </div>
+      <div class="grid place-items-center px-5 py-12">
+        <form method="post" data-api="/api/usuarios" data-destino="/login?cuenta=creada" class="w-full max-w-md space-y-5" novalidate>
+          <h1 class="titulo mb-8 text-5xl">Crea tu cuenta</h1>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="nombre" class="font-semibold">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="given-name" aria-describedby="error-nombre" class="campo">
+              <p id="error-nombre" class="error" hidden></p>
+            </div>
+            <div>
+              <label for="apellido" class="font-semibold">Apellido</label>
+              <input id="apellido" name="apellido" type="text" autocomplete="family-name" aria-describedby="error-apellido" class="campo">
+              <p id="error-apellido" class="error" hidden></p>
+            </div>
+          </div>
+          <div>
+            <label for="correo" class="font-semibold">Correo</label>
+            <input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="error-correo" class="campo">
+            <p id="error-correo" class="error" hidden></p>
+          </div>
+          <div>
+            <label for="contrasena" class="font-semibold">Contraseña</label>
+            <input id="contrasena" name="contrasena" type="password" autocomplete="new-password" aria-describedby="error-contrasena" class="campo">
+            <p id="error-contrasena" class="error" hidden></p>
+          </div>
+          <div>
+            <label for="confirmacion" class="font-semibold">Repite la contraseña</label>
+            <input id="confirmacion" name="confirmacion" type="password" autocomplete="new-password" aria-describedby="error-confirmacion" class="campo">
+            <p id="error-confirmacion" class="error" hidden></p>
+          </div>
+          <p id="aviso" class="error" role="alert" hidden></p>
+          <button type="submit" class="boton boton-lleno mt-3 w-full">Crear cuenta</button>
+          <p>¿Ya tienes cuenta? <a href="/login" class="font-bold underline underline-offset-4">Inicia sesión</a></p>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

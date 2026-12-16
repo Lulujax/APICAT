@@ -44,8 +44,12 @@ class Sesiones:
 sesiones = Sesiones()
 
 
+def buscar_sesion(peticion: Request) -> int | None:
+    return sesiones.buscar(peticion.cookies.get(COOKIE_SESION, ""))
+
+
 def exigir_sesion(peticion: Request) -> int:
-    id_usuario = sesiones.buscar(peticion.cookies.get(COOKIE_SESION, ""))
+    id_usuario = buscar_sesion(peticion)
     if id_usuario is None:
         consola.warning("Petición sin sesión válida")
         raise HTTPException(401, "Inicia sesión para continuar")
