@@ -1,13 +1,16 @@
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from starlette.exceptions import HTTPException
 
 from app.cliente_gatos import FalloCatApi
 
 consola = logging.getLogger("apicat")
+
+PAGINA_404 = Path(__file__).resolve().parent.parent / "frontend" / "paginas" / "404.html"
 
 TRADUCCIONES = {
     "Not Found": "Esa dirección no existe",
@@ -15,8 +18,14 @@ TRADUCCIONES = {
 }
 
 
-def responder_error_http(peticion: Request, error: HTTPException) -> JSONResponse:
+def es_de_la_api(ruta: str) -> bool:
+    return ruta == "/api" or ruta.startswith("/api/")
+
+
+def responder_error_http(peticion: Request, error: HTTPException) -> Response:
     consola.warning("Petición rechazada con código %s", error.status_code)
+    if error.status_code == 404 and not es_de_la_api(peticion.url.path):
+        return FileResponse(PAGINA_404, status_code=404)
     mensaje = TRADUCCIONES.get(error.detail, error.detail)
     return JSONResponse({"mensaje": mensaje}, status_code=error.status_code, headers=error.headers)
 
