@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 
 os.environ["CLAVE_CAT_API"] = "clave-de-prueba"
 
-from app.almacen_usuarios import AlmacenUsuarios, obtener_almacen
+from app.modelos.usuario import AlmacenUsuarios, obtener_almacen
 from app.main import app
 
 

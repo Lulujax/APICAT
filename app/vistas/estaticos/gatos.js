@@ -29,7 +29,7 @@ async function buscarGatos() {
       anotarConsulta(datos.consulta);
     }
     if (respuesta.status === SESION_VENCIDA) {
-      location.href = "/login";
+      location.href = "/inicio-sesion";
       return;
     }
     if (cambioLaBusqueda(nombre)) {

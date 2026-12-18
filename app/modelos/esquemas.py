@@ -1,7 +1,7 @@
 from email_validator import EmailNotValidError, validate_email
 from pydantic import BaseModel, ValidationInfo, field_validator
 
-from app.seguridad import MAXIMO_BYTES
+from app.modelos.seguridad import MAXIMO_BYTES
 
 MINIMO_CARACTERES = 8
 

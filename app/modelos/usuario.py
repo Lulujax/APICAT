@@ -16,7 +16,7 @@ class Usuario:
     nombre: str
     apellido: str
     correo: str
-    contrasena_hash: str = field(repr=False)
+    contrasena_huella: str = field(repr=False)
 
 
 class AlmacenUsuarios:
@@ -33,29 +33,29 @@ class AlmacenUsuarios:
                     nombre TEXT NOT NULL,
                     apellido TEXT NOT NULL,
                     correo TEXT NOT NULL UNIQUE,
-                    contrasena_hash TEXT NOT NULL,
+                    contrasena_huella TEXT NOT NULL,
                     creado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
                 )
                 """
             )
 
-    def agregar(self, nombre: str, apellido: str, correo: str, contrasena_hash: str) -> Usuario:
-        if "" in (nombre, apellido, correo, contrasena_hash):
+    def agregar(self, nombre: str, apellido: str, correo: str, contrasena_huella: str) -> Usuario:
+        if "" in (nombre, apellido, correo, contrasena_huella):
             raise ValueError("Faltan datos del usuario")
         with closing(sqlite3.connect(self._ruta)) as conexion, conexion:
             try:
                 resultado = conexion.execute(
-                    "INSERT INTO usuarios (nombre, apellido, correo, contrasena_hash) VALUES (?, ?, ?, ?)",
-                    (nombre, apellido, correo, contrasena_hash),
+                    "INSERT INTO usuarios (nombre, apellido, correo, contrasena_huella) VALUES (?, ?, ?, ?)",
+                    (nombre, apellido, correo, contrasena_huella),
                 )
             except sqlite3.IntegrityError as error:
                 raise CorreoRepetidoError("El correo ya está registrado") from error
-        return Usuario(resultado.lastrowid, nombre, apellido, correo, contrasena_hash)
+        return Usuario(resultado.lastrowid, nombre, apellido, correo, contrasena_huella)
 
     def buscar_por_correo(self, correo: str) -> Usuario | None:
         with closing(sqlite3.connect(self._ruta)) as conexion:
             fila = conexion.execute(
-                "SELECT id, nombre, apellido, correo, contrasena_hash FROM usuarios WHERE correo = ?",
+                "SELECT id, nombre, apellido, correo, contrasena_huella FROM usuarios WHERE correo = ?",
                 (correo,),
             ).fetchone()
         if fila is None:

@@ -6,11 +6,11 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from starlette.exceptions import HTTPException
 
-from app.cliente_gatos import FalloCatApi
+from app.modelos.gato import FalloCatApi
 
 consola = logging.getLogger("apicat")
 
-PAGINA_404 = Path(__file__).resolve().parent.parent / "frontend" / "paginas" / "404.html"
+PAGINA_404 = Path(__file__).resolve().parent / "vistas" / "paginas" / "404.html"
 
 TRADUCCIONES = {
     "Not Found": "Esa dirección no existe",

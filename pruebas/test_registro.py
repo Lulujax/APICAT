@@ -1,7 +1,7 @@
 import pytest
 
-from app.almacen_usuarios import CorreoRepetidoError
-from app.seguridad import generar_hash
+from app.modelos.usuario import CorreoRepetidoError
+from app.modelos.seguridad import generar_huella
 
 
 def test_registro_correcto_da_201_sin_contrasena(cliente, datos_registro):
@@ -63,11 +63,11 @@ def test_correo_repetido_da_409(cliente, datos_registro, correo):
     assert respuesta.json() == {"mensaje": "El correo ya está registrado"}
 
 
-def test_la_contrasena_se_guarda_en_hash(cliente, almacen, datos_registro):
+def test_la_contrasena_se_guarda_como_huella(cliente, almacen, datos_registro):
     cliente.post("/api/usuarios", json=datos_registro)
     usuario = almacen.buscar_por_correo("ana@example.com")
-    assert usuario.contrasena_hash.startswith("$2b$")
-    assert "gatos1234" not in usuario.contrasena_hash
+    assert usuario.contrasena_huella.startswith("$2b$")
+    assert "gatos1234" not in usuario.contrasena_huella
 
 
 def test_la_consola_no_muestra_datos_personales(cliente, datos_registro, caplog):
@@ -77,21 +77,21 @@ def test_la_consola_no_muestra_datos_personales(cliente, datos_registro, caplog)
         assert dato not in caplog.text
 
 
-def test_misma_contrasena_da_hash_distinto():
-    assert generar_hash("gatos1234") != generar_hash("gatos1234")
+def test_misma_contrasena_da_huella_distinta():
+    assert generar_huella("gatos1234") != generar_huella("gatos1234")
 
 
-def test_hash_rechaza_contrasena_vacia():
+def test_huella_rechaza_contrasena_vacia():
     with pytest.raises(ValueError):
-        generar_hash("")
+        generar_huella("")
 
 
 def test_almacen_rechaza_repetidos_y_vacios(almacen):
-    almacen.agregar("Ana", "Pérez", "ana@example.com", "hash")
+    almacen.agregar("Ana", "Pérez", "ana@example.com", "huella")
     with pytest.raises(CorreoRepetidoError):
-        almacen.agregar("Luis", "Gómez", "ana@example.com", "hash")
+        almacen.agregar("Luis", "Gómez", "ana@example.com", "huella")
     with pytest.raises(ValueError):
-        almacen.agregar("", "Gómez", "otro@example.com", "hash")
+        almacen.agregar("", "Gómez", "otro@example.com", "huella")
 
 
 def test_buscar_correo_que_no_existe(almacen):

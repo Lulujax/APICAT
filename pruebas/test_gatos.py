@@ -1,8 +1,8 @@
 import httpx
 import pytest
 
-from app.cliente_gatos import ClienteGatos
-from app.seguridad import sesiones
+from app.modelos.gato import ClienteGatos
+from app.modelos.seguridad import sesiones
 
 SIAMES = {
     "id": "siam",
@@ -29,7 +29,7 @@ def cat_api(monkeypatch):
             return self.respuesta
 
     simulada = CatApiSimulada()
-    monkeypatch.setattr("app.cliente_gatos.httpx.get", simulada.get)
+    monkeypatch.setattr("app.modelos.gato.httpx.get", simulada.get)
     return simulada
 
 

@@ -33,18 +33,18 @@ def iniciar_sesion(cliente, datos_registro):
     assert cliente.post("/api/sesion", json=credenciales).status_code == 200
 
 
-def test_registro_y_login_se_abren_sin_sesion(cliente):
-    for direccion, titulo in (("/registro", "Crea tu cuenta"), ("/login", "Inicia sesión")):
+def test_registro_e_inicio_sesion_se_abren_sin_sesion(cliente):
+    for direccion, titulo in (("/registro", "Crea tu cuenta"), ("/inicio-sesion", "Inicia sesión")):
         respuesta = cliente.get(direccion)
         assert respuesta.status_code == 200
         assert titulo in respuesta.text
 
 
-def test_sin_sesion_el_inicio_y_los_gatos_van_al_login(cliente):
+def test_sin_sesion_el_inicio_y_los_gatos_van_a_inicio_de_sesion(cliente):
     for direccion in ("/", "/gatos"):
         respuesta = cliente.get(direccion, follow_redirects=False)
         assert respuesta.status_code == 303
-        assert respuesta.headers["location"] == "/login"
+        assert respuesta.headers["location"] == "/inicio-sesion"
 
 
 def test_una_cookie_inventada_no_abre_los_gatos(cliente):
@@ -60,7 +60,7 @@ def test_con_sesion_el_inicio_va_a_los_gatos(cliente, datos_registro):
     assert respuesta.headers["cache-control"] == "no-store"
 
 
-def test_al_cerrar_sesion_los_gatos_vuelven_a_pedir_login(cliente, datos_registro):
+def test_al_cerrar_sesion_los_gatos_vuelven_a_pedir_inicio_sesion(cliente, datos_registro):
     iniciar_sesion(cliente, datos_registro)
     cliente.delete("/api/sesion")
     assert cliente.get("/gatos", follow_redirects=False).status_code == 303

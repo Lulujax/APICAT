@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, Query
 
-from app.cliente_gatos import ClienteGatos, obtener_cliente
-from app.esquemas import ResultadoGatos
-from app.seguridad import exigir_sesion
+from app.modelos.gato import ClienteGatos, obtener_cliente
+from app.modelos.esquemas import ResultadoGatos
+from app.modelos.seguridad import exigir_sesion
 
 rutas = APIRouter(prefix="/api", dependencies=[Depends(exigir_sesion)])
 

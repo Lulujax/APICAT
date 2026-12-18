@@ -1,4 +1,4 @@
-from app.almacen_usuarios import obtener_almacen
+from app.modelos.usuario import obtener_almacen
 from app.main import app
 
 

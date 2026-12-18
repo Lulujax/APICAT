@@ -9,7 +9,7 @@ async function cerrarSesion() {
     if (!respuesta.ok) {
       throw new Error("El servidor no cerró la sesión");
     }
-    location.href = "/login";
+    location.href = "/inicio-sesion";
   } catch (error) {
     console.error("No se pudo cerrar la sesión:", error.name);
     avisoSesion.textContent = "No pudimos cerrar la sesión. Intenta de nuevo";

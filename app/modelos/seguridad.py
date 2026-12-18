@@ -10,17 +10,17 @@ COOKIE_SESION = "sesion"
 MAXIMO_BYTES = 72
 
 
-def generar_hash(contrasena: str) -> str:
+def generar_huella(contrasena: str) -> str:
     if contrasena == "":
         raise ValueError("La contraseña no puede estar vacía")
     return bcrypt.hashpw(contrasena.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
 
 
-def comprobar_contrasena(contrasena: str, contrasena_hash: str) -> bool:
+def comprobar_contrasena(contrasena: str, contrasena_huella: str) -> bool:
     contrasena_bytes = contrasena.encode("utf-8")
     if len(contrasena_bytes) > MAXIMO_BYTES:
         return False
-    return bcrypt.checkpw(contrasena_bytes, contrasena_hash.encode("utf-8"))
+    return bcrypt.checkpw(contrasena_bytes, contrasena_huella.encode("utf-8"))
 
 
 class Sesiones:

@@ -5,7 +5,7 @@ from time import perf_counter
 import httpx
 
 from app.configuracion import leer_clave_cat_api
-from app.esquemas import Consulta, Raza
+from app.modelos.esquemas import Consulta, Raza
 
 consola = logging.getLogger("apicat")
 

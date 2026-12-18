@@ -2,7 +2,7 @@
   "name": "apicat",
   "private": true,
   "scripts": {
-    "estilos": "tailwindcss -i frontend/entrada.css -o frontend/estaticos/estilos.css --minify"
+    "estilos": "tailwindcss -i app/vistas/entrada.css -o app/vistas/estaticos/estilos.css --minify"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",

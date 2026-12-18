@@ -3,9 +3,9 @@ from pathlib import Path
 from fastapi import APIRouter, Request, Response
 from fastapi.responses import FileResponse, RedirectResponse
 
-from app.seguridad import buscar_sesion
+from app.modelos.seguridad import buscar_sesion
 
-CARPETA_PAGINAS = Path(__file__).resolve().parent.parent.parent / "frontend" / "paginas"
+CARPETA_PAGINAS = Path(__file__).resolve().parent.parent / "vistas" / "paginas"
 
 rutas = APIRouter(include_in_schema=False)
 
@@ -13,7 +13,7 @@ rutas = APIRouter(include_in_schema=False)
 @rutas.get("/")
 def abrir_inicio(peticion: Request) -> Response:
     if buscar_sesion(peticion) is None:
-        return RedirectResponse("/login", status_code=303)
+        return RedirectResponse("/inicio-sesion", status_code=303)
     return RedirectResponse("/gatos", status_code=303)
 
 
@@ -22,13 +22,13 @@ def abrir_registro() -> Response:
     return FileResponse(CARPETA_PAGINAS / "registro.html")
 
 
-@rutas.get("/login")
-def abrir_login() -> Response:
-    return FileResponse(CARPETA_PAGINAS / "login.html")
+@rutas.get("/inicio-sesion")
+def abrir_inicio_sesion() -> Response:
+    return FileResponse(CARPETA_PAGINAS / "inicio_sesion.html")
 
 
 @rutas.get("/gatos")
 def abrir_gatos(peticion: Request) -> Response:
     if buscar_sesion(peticion) is None:
-        return RedirectResponse("/login", status_code=303)
+        return RedirectResponse("/inicio-sesion", status_code=303)
     return FileResponse(CARPETA_PAGINAS / "gatos.html", headers={"Cache-Control": "no-store"})

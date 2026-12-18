@@ -6,13 +6,13 @@ from fastapi.staticfiles import StaticFiles
 
 from app.configuracion import leer_clave_cat_api
 from app.errores import registrar_errores
-from app.rutas import gatos, paginas, usuarios
+from app.controladores import gatos, paginas, usuarios
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)
 consola = logging.getLogger("apicat")
 
-RUTA_ESTATICOS = Path(__file__).resolve().parent.parent / "frontend" / "estaticos"
+RUTA_ESTATICOS = Path(__file__).resolve().parent / "vistas" / "estaticos"
 
 consola.info("Iniciando APICAT")
 leer_clave_cat_api()

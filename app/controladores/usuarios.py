@@ -2,9 +2,9 @@ import logging
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 
-from app.almacen_usuarios import AlmacenUsuarios, CorreoRepetidoError, obtener_almacen
-from app.esquemas import InicioSesion, RegistroUsuario, UsuarioCreado
-from app.seguridad import COOKIE_SESION, comprobar_contrasena, generar_hash, sesiones
+from app.modelos.usuario import AlmacenUsuarios, CorreoRepetidoError, obtener_almacen
+from app.modelos.esquemas import InicioSesion, RegistroUsuario, UsuarioCreado
+from app.modelos.seguridad import COOKIE_SESION, comprobar_contrasena, generar_huella, sesiones
 
 consola = logging.getLogger("apicat")
 rutas = APIRouter(prefix="/api")
@@ -13,9 +13,9 @@ rutas = APIRouter(prefix="/api")
 @rutas.post("/usuarios", status_code=201, response_model=UsuarioCreado)
 def registrar_usuario(datos: RegistroUsuario, almacen: AlmacenUsuarios = Depends(obtener_almacen)):
     consola.info("Registrando usuario")
-    contrasena_hash = generar_hash(datos.contrasena)
+    contrasena_huella = generar_huella(datos.contrasena)
     try:
-        usuario = almacen.agregar(datos.nombre, datos.apellido, datos.correo, contrasena_hash)
+        usuario = almacen.agregar(datos.nombre, datos.apellido, datos.correo, contrasena_huella)
     except CorreoRepetidoError as error:
         raise HTTPException(409, str(error))
     consola.info("Usuario guardado con id %s", usuario.id)
@@ -30,7 +30,7 @@ def iniciar_sesion(
 ):
     consola.info("Iniciando sesión")
     usuario = almacen.buscar_por_correo(datos.correo)
-    if usuario is None or not comprobar_contrasena(datos.contrasena, usuario.contrasena_hash):
+    if usuario is None or not comprobar_contrasena(datos.contrasena, usuario.contrasena_huella):
         raise HTTPException(401, "Correo o contraseña incorrectos")
     codigo = sesiones.crear(usuario.id)
     respuesta.set_cookie(COOKIE_SESION, codigo, httponly=True, samesite="lax")

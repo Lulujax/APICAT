@@ -3,7 +3,7 @@ from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
 
 from app.errores import registrar_errores
-from app.seguridad import Sesiones, comprobar_contrasena, exigir_sesion, generar_hash, sesiones
+from app.modelos.seguridad import Sesiones, comprobar_contrasena, exigir_sesion, generar_huella, sesiones
 
 CREDENCIALES = {"correo": "ana@example.com", "contrasena": "gatos1234"}
 
@@ -86,10 +86,10 @@ def test_ruta_protegida_tras_cerrar_sesion_da_401(cliente_protegido):
 
 
 def test_comprobar_contrasena():
-    contrasena_hash = generar_hash("gatos1234")
-    assert comprobar_contrasena("gatos1234", contrasena_hash)
-    assert not comprobar_contrasena("gatos1235", contrasena_hash)
-    assert not comprobar_contrasena("", contrasena_hash)
+    contrasena_huella = generar_huella("gatos1234")
+    assert comprobar_contrasena("gatos1234", contrasena_huella)
+    assert not comprobar_contrasena("gatos1235", contrasena_huella)
+    assert not comprobar_contrasena("", contrasena_huella)
 
 
 def test_sesion_rechaza_id_invalido():
